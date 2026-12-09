@@ -1,163 +1,124 @@
 # Breast Cancer Prediction Using Logistic Regression
 
-## Project Overview
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-orange)
+![License](https://img.shields.io/badge/Purpose-Educational-green)
 
-This project uses Machine Learning to predict whether a breast tumor is **Benign (Non-Cancerous)** or **Malignant (Cancerous)** using the Breast Cancer Wisconsin dataset available in Scikit-learn.
+A machine learning classifier that predicts whether a breast tumor is **benign** or **malignant** from 30 numerical features, using the Breast Cancer Wisconsin dataset.
 
-A Logistic Regression classification algorithm is used to train the model and make predictions. StandardScaler is applied to standardize the dataset before training.
+## Table of Contents
 
-The model's performance is evaluated using accuracy, a classification report, and a confusion matrix.
+- [Overview](#overview)
+- [Dataset](#dataset)
+- [Methodology](#methodology)
+- [Evaluation Metrics](#evaluation-metrics)
+- [Outputs](#outputs)
+- [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
+- [Future Improvements](#future-improvements)
+- [Disclaimer](#disclaimer)
+- [Author](#author)
 
-## Objectives
+## Overview
 
-- Load and explore the Breast Cancer Wisconsin dataset.
-- Perform data preprocessing using StandardScaler.
-- Split the dataset into training and testing sets.
-- Train a Logistic Regression model.
-- Predict tumor classifications using test data.
-- Evaluate model performance.
-- Visualize results using a confusion matrix.
-- Save the trained model using Joblib.
+The project trains a Logistic Regression model inside a Scikit-learn `Pipeline` (StandardScaler + Logistic Regression), evaluates it on a held-out test set, and exports both a confusion matrix and the trained model.
 
-## Technologies and Libraries
+**Key features**
 
-The following Python libraries are used:
+- End-to-end workflow: load, explore, preprocess, train, evaluate, save
+- Leak-free preprocessing: the scaler is fitted on training data only
+- Evaluation with accuracy, precision, recall, F1-score, and confusion matrix
+- Trained pipeline persisted with Joblib for reuse
 
-| Technology | Purpose |
+## Dataset
+
+Built-in Breast Cancer Wisconsin (Diagnostic) dataset from Scikit-learn. Features are computed from digitized images of breast mass samples.
+
+| Property | Value |
 |---|---|
-| Python | Programming language |
-| Pandas | Data handling and exploration |
-| Matplotlib | Data visualization |
-| Scikit-learn | Machine Learning and model evaluation |
-| Joblib | Saving the trained model |
+| Samples | 569 |
+| Features | 30 (numerical) |
+| Task | Binary classification |
+| Missing values | None |
 
-## Dataset Information
+**Class encoding**
 
-This project uses the built-in Breast Cancer Wisconsin dataset from Scikit-learn.
+| Label | Class |
+|---|---|
+| 0 | Malignant |
+| 1 | Benign |
 
-**Dataset details:**
-- Total samples: 569
-- Total features: 30
-- Classification type: Binary Classification
-- Target classes: Benign and Malignant
+Class names are read programmatically from `data.target_names`.
 
-The dataset contains numerical features calculated from digitized images of breast mass samples.
+## Methodology
 
-### Target Classes
+| Step | Description |
+|---|---|
+| 1. Load | Import the dataset from Scikit-learn |
+| 2. Explore | Inspect first rows, shape, and missing values |
+| 3. Split | 80% training, 20% testing |
+| 4. Preprocess | Standardize features with StandardScaler (mean 0, std 1) |
+| 5. Train | Fit Logistic Regression on the training set |
+| 6. Predict | Classify the test set |
+| 7. Evaluate | Accuracy, classification report, confusion matrix |
+| 8. Save | Export the pipeline as `model.pkl` |
 
-- **Benign (0):** Non-cancerous tumor.
-- **Malignant (1):** Cancerous tumor.
+**Why this setup**
 
-Note: Scikit-learn's original target encoding is 0 = Malignant and 1 = Benign. The displayed class names are handled automatically using `data.target_names`.
+- **Logistic Regression:** a strong, interpretable baseline for binary classification.
+- **StandardScaler:** features have very different scales, and scaling helps the solver converge and perform better.
+- **Pipeline:** bundles preprocessing and model, and prevents data leakage.
 
-## Project Workflow
+## Evaluation Metrics
 
-The project follows these steps:
+| Metric | Meaning |
+|---|---|
+| Accuracy | Share of all predictions that are correct |
+| Precision | Of predicted positives, how many are truly positive |
+| Recall | Of actual positives, how many were found |
+| F1-Score | Harmonic mean of precision and recall |
+| Confusion Matrix | Per-class breakdown of correct and incorrect predictions |
 
-1. **Load Dataset:** Load the Breast Cancer Wisconsin dataset using Scikit-learn.
-2. **Explore Dataset:** Display the first five records, dataset dimensions, and missing values.
-3. **Split Dataset:** Divide the data into 80% training and 20% testing sets.
-4. **Preprocessing:** Apply StandardScaler to standardize numerical features.
-5. **Model Creation:** Create a Logistic Regression classification model.
-6. **Model Training:** Train the model using the training dataset.
-7. **Prediction:** Predict tumor classifications using testing data.
-8. **Evaluation:** Calculate accuracy and generate a classification report.
-9. **Visualization:** Generate and save a confusion matrix.
-10. **Model Saving:** Save the trained model as `model.pkl` using Joblib.
+Results may vary if the split, random seed, or model parameters change.
 
-## Machine Learning Algorithm
-
-### Logistic Regression
-
-Logistic Regression is a supervised Machine Learning algorithm used for classification problems.
-
-In this project, it predicts whether a tumor is benign or malignant based on the 30 input features.
-
-### StandardScaler
-
-StandardScaler is used to standardize the dataset so that features have approximately:
-
-- Mean = 0
-- Standard Deviation = 1
-
-This helps Logistic Regression perform more effectively when features have different numerical scales.
-
-### Pipeline
-
-Scikit-learn's Pipeline combines preprocessing and model training into one workflow.
-
-It contains:
-- StandardScaler
-- Logistic Regression
-
-This also ensures that the scaler is fitted only on the training data, helping prevent data leakage.
-
-## Model Evaluation
-
-The trained model is evaluated using the following metrics:
-
-- **Accuracy:** Measures the overall percentage of correct predictions.
-- **Precision:** Measures how many positive predictions are actually positive.
-- **Recall:** Measures how many actual positive cases are correctly identified.
-- **F1-Score:** Represents the balance between precision and recall.
-- **Confusion Matrix:** Shows correct and incorrect predictions for each class.
-
-## Project Outputs
-
-After running the program, two important output files are generated:
+## Outputs
 
 | File | Description |
 |---|---|
-| `confusion_matrix.png` | Visualization of model predictions |
-| `model.pkl` | Saved trained Machine Learning pipeline |
+| `confusion_matrix.png` | Confusion matrix of test predictions |
+| `model.pkl` | Saved trained pipeline |
 
-## Installation and Setup
+Both files are generated when the script runs.
 
-### 1. Clone the Repository
+## Getting Started
+
+**Prerequisites:** Python 3.8 or higher
 
 ```bash
+# 1. Clone the repository
 git clone https://github.com/your-username/breast-cancer-prediction.git
-```
-
-### 2. Navigate to the Project Folder
-
-```bash
 cd breast-cancer-prediction
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Run
+python train.py
 ```
 
-### 3. Install Required Libraries
+**Load the saved model**
 
-```bash
-pip install pandas matplotlib scikit-learn joblib
+```python
+import joblib
+
+model = joblib.load("model.pkl")
+prediction = model.predict(X_new)  # X_new: array of shape (n_samples, 30)
 ```
-
-### 4. Run the Project
-
-```bash
-python main.py
-```
-
-Note: Replace `main.py` with your actual Python filename if it is different.
-
-## Expected Output
-
-The program displays:
-
-- First five rows of the dataset.
-- Dataset shape.
-- Number of missing values.
-- Model accuracy.
-- Classification report.
-
-It also generates a confusion matrix image and saves the trained model.
-
-**Actual accuracy may vary if the dataset, model parameters, or train-test split are changed.**
 
 ## Project Structure
 
 ```text
 Breast-Cancer-Prediction/
-│
 ├── train.py
 ├── model.pkl
 ├── confusion_matrix.png
@@ -165,25 +126,18 @@ Breast-Cancer-Prediction/
 └── requirements.txt
 ```
 
-The `model.pkl` and `confusion_matrix.png` files are generated after running the program.
-
 ## Future Improvements
 
-- Build a web application using Flask or Streamlit.
-- Allow users to enter tumor measurements manually.
-- Display predictions through a simple user interface.
-- Compare Logistic Regression with other classification algorithms.
-- Improve model evaluation and visualization.
+- Web app with Flask or Streamlit for manual tumor measurement input
+- Comparison against other classifiers (Random Forest, SVM, KNN)
+- Cross-validation and hyperparameter tuning
+- Extended visualization (ROC curve, feature importance)
 
 ## Disclaimer
 
-This project is developed for educational and Machine Learning practice purposes only.
-
-It is not intended to provide medical diagnoses or replace professional medical advice.
+This project is for educational and machine learning practice only. It is not a medical tool and must not be used for diagnosis or to replace professional medical advice.
 
 ## Author
 
 **Nabeel Mirza**
-
-Machine Learning Project
-
+BS Artificial Intelligence, SZABIST Islamabad
