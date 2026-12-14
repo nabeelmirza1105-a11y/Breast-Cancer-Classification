@@ -137,6 +137,12 @@ Breast-Cancer-Prediction/
 
 This project is for educational and machine learning practice only. It is not a medical tool and must not be used for diagnosis or to replace professional medical advice.
 
+## Future Improvements
+
+- Experiment with additional classification algorithms.
+- Improve model evaluation and performance.
+- Explore hyperparameter tuning.
+
 ## Author
 
 **Nabeel Mirza**
